@@ -558,10 +558,13 @@ h3 {
   top: var(--header-height);
   left: 0;
   right: 0;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background-color: #FFFFFF;
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-lg);
-  padding: 20px 0 28px;
+  padding: 16px 0 24px;
   display: none;
 }
 
@@ -573,14 +576,16 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .mobile-nav-link {
   display: block;
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
-  font-weight: 500;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--color-text);
 }
 
