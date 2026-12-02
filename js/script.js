@@ -61,13 +61,39 @@
   const header = document.getElementById('site-header');
   const navLinks = document.querySelectorAll('.nav-link');
   const trackedSections = Array.from(document.querySelectorAll('main section[id]'));
+  let lastScrollY = window.scrollY;
 
   function updateHeaderState() {
     if (!header) return;
-    if (window.scrollY > 24) {
+    const currentScrollY = Math.max(0, window.scrollY);
+
+    if (currentScrollY > 24) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
+    }
+
+    if (currentScrollY <= 80) {
+      header.classList.remove('is-hidden');
+      lastScrollY = currentScrollY;
+      return;
+    }
+
+    const delta = currentScrollY - lastScrollY;
+    if (delta > 6) {
+      header.classList.add('is-hidden');
+      if (typeof setMobileMenuOpen === 'function') {
+        setMobileMenuOpen(false);
+      }
+      document.querySelectorAll('.nav-dropdown.is-open').forEach((dd) => {
+        dd.classList.remove('is-open');
+        const trigger = dd.querySelector('.nav-dropdown-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+      lastScrollY = currentScrollY;
+    } else if (delta < -6) {
+      header.classList.remove('is-hidden');
+      lastScrollY = currentScrollY;
     }
   }
 
